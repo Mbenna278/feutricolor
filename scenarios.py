@@ -39,7 +39,7 @@ class CirculationNormale(Scenario):
             EtatFeu.VERT: 6,
             EtatFeu.ORANGE: 2
         }
-        self.nb_vehicules = 8
+        self.nb_vehicules = 12
         self.taux_apparition = 3.5
         self.distance_securite = 40
     
@@ -48,19 +48,19 @@ class CirculationNormale(Scenario):
         zone_carrefour = 50
         distance_avant_feu = 100
         
-        # DÉJÀ dans le carrefour OU APRÈS le carrefour : continuer sans regarder le feu
+        
         if abs(vehicle.xcor()) < zone_carrefour and abs(vehicle.ycor()) < zone_carrefour:
             vehicle.move_forward()
             return
         
-        # AVANT le carrefour : respecter le feu UNIQUEMENT si on approche
+        
         if vehicle.direction == "EST":
-            # Véhicule vient de l'OUEST (x négatif) et va vers l'EST (x positif)
+            
             if vehicle.xcor() < -distance_avant_feu:
-                # Très loin : circuler librement
+                
                 vehicle.move_forward()
             elif vehicle.xcor() < -zone_carrefour:
-                # Zone d'arrêt AVANT le carrefour : respecter le feu
+                
                 if etat_feu == EtatFeu.ROUGE:
                     vehicle.stop()
                 elif etat_feu == EtatFeu.ORANGE:
@@ -68,19 +68,19 @@ class CirculationNormale(Scenario):
                         vehicle.stop()
                     else:
                         vehicle.move_forward()
-                else:  # VERT
+                else: 
                     vehicle.move_forward()
             else:
-                # APRÈS le feu ou dans le carrefour : toujours avancer
+                
                 vehicle.move_forward()
         
         elif vehicle.direction == "OUEST":
-            # Véhicule vient de l'EST (x positif) et va vers l'OUEST (x négatif)
+            
             if vehicle.xcor() > distance_avant_feu:
-                # Très loin : circuler librement
+               
                 vehicle.move_forward()
             elif vehicle.xcor() > zone_carrefour:
-                # Zone d'arrêt AVANT le carrefour : respecter le feu
+                
                 if etat_feu == EtatFeu.ROUGE:
                     vehicle.stop()
                 elif etat_feu == EtatFeu.ORANGE:
@@ -88,19 +88,19 @@ class CirculationNormale(Scenario):
                         vehicle.stop()
                     else:
                         vehicle.move_forward()
-                else:  # VERT
+                else:  
                     vehicle.move_forward()
             else:
-                # APRÈS le feu ou dans le carrefour : toujours avancer
+                
                 vehicle.move_forward()
         
         elif vehicle.direction == "NORD":
-            # Véhicule vient du SUD (y négatif) et va vers le NORD (y positif)
+         
             if vehicle.ycor() < -distance_avant_feu:
-                # Très loin : circuler librement
+               
                 vehicle.move_forward()
             elif vehicle.ycor() < -zone_carrefour:
-                # Zone d'arrêt AVANT le carrefour : respecter le feu
+                
                 if etat_feu == EtatFeu.ROUGE:
                     vehicle.stop()
                 elif etat_feu == EtatFeu.ORANGE:
@@ -108,19 +108,19 @@ class CirculationNormale(Scenario):
                         vehicle.stop()
                     else:
                         vehicle.move_forward()
-                else:  # VERT
+                else:  
                     vehicle.move_forward()
             else:
-                # APRÈS le feu ou dans le carrefour : toujours avancer
+                
                 vehicle.move_forward()
         
         elif vehicle.direction == "SUD":
-            # Véhicule vient du NORD (y positif) et va vers le SUD (y négatif)
+            
             if vehicle.ycor() > distance_avant_feu:
-                # Très loin : circuler librement
+               
                 vehicle.move_forward()
             elif vehicle.ycor() > zone_carrefour:
-                # Zone d'arrêt AVANT le carrefour : respecter le feu
+                
                 if etat_feu == EtatFeu.ROUGE:
                     vehicle.stop()
                 elif etat_feu == EtatFeu.ORANGE:
@@ -128,10 +128,10 @@ class CirculationNormale(Scenario):
                         vehicle.stop()
                     else:
                         vehicle.move_forward()
-                else:  # VERT
+                else:  
                     vehicle.move_forward()
             else:
-                # APRÈS le feu ou dans le carrefour : toujours avancer
+              
                 vehicle.move_forward()
 
 
@@ -145,7 +145,7 @@ class HeureDePointe(Scenario):
             EtatFeu.VERT: 7,
             EtatFeu.ORANGE: 1
         }
-        self.nb_vehicules = 10
+        self.nb_vehicules = 14
         self.taux_apparition = 2.0
         self.distance_securite = 30
     
@@ -154,7 +154,7 @@ class HeureDePointe(Scenario):
         zone_arret = 70
         zone_carrefour = 60
         
-        # Dans le carrefour, continuer
+        
         if abs(vehicle.xcor()) < zone_carrefour and abs(vehicle.ycor()) < zone_carrefour:
             vehicle.move_forward()
             return
@@ -198,7 +198,7 @@ class ModeNuit(Scenario):
     def __init__(self):
         super().__init__("Mode nuit")
         self.durees_feu = {}
-        self.nb_vehicules = 5
+        self.nb_vehicules = 8
         self.taux_apparition = 6.0
         self.distance_securite = 60
     

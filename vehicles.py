@@ -55,15 +55,15 @@ class Vehicle(turtle.Turtle):
         self.shape("car_shape")
         self.shapesize(1.5)
         self.color(random.choice([
-            "#E74C3C",  # Rouge vif
-            "#3498DB",  # Bleu
-            "#2ECC71",  # Vert
-            "#F39C12",  # Orange
-            "#9B59B6",  # Violet
-            "#1ABC9C",  # Turquoise
-            "#34495E",  # Gris foncé
-            "#E67E22"   # Orange foncé
-        ]))
+        "#E74C3C",  # Rouge
+        "#3498DB",  # Bleu
+        "#2ECC71",  # Vert
+        "#F39C12",  # Orange
+        "#9B59B6",  # Violet
+        "#1ABC9C",  # Turquoise
+        "#F1C40F"   # Jaune
+    ]))
+
         self.penup()
         
         # Vitesse et état
