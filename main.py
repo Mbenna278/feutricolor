@@ -3,17 +3,7 @@
     SIMULATION DE RÉGULATION DE LA CIRCULATION ROUTIÈRE AVEC FEUX TRICOLORES
 ═══════════════════════════════════════════════════════════════════════════════
 
-Université Iba Der Thiam de Thiès
-UFR SET / Département Informatique
-LICENCE 3, INFO - GL | 2025 – 2026
-M. DIOUF / SEMESTRE 5 – POO2 - PROJET
 
-Point d'entrée principal de l'application
-
-UTILISATION:
-    python main.py
-
-═══════════════════════════════════════════════════════════════════════════════
 """
 
 import time
